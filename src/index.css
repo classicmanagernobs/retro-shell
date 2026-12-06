@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-display: 'Silkscreen', 'IBM Plex Mono', monospace;
+    --font-terminal: 'IBM Plex Mono', monospace;
+    --retro-bg: #14110e;
+    --retro-surface: #1e1914;
+    --retro-surface-alt: #28211a;
+    --retro-border: #59442b;
+    --retro-border-active: #ffb000;
+    --retro-text: #f3e5c8;
+    --retro-text-muted: #b89f78;
+    --retro-accent: #ffb000;
+    --retro-accent-fg: #14110e;
+    --retro-radius: 2px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    background-color: var(--retro-bg);
+    color: var(--retro-text);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-display-retro {
+  font-family: var(--font-display);
+}
+
+.font-terminal {
+  font-family: var(--font-terminal);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT scanline & vignette overlays */
+.crt-scanlines-subtle {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+.crt-scanlines-heavy {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0.28) 2px,
+    rgba(0, 0, 0, 0.28) 3px
+  );
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Retro chamfer / stepped pixel shadow */
+.retro-window-shadow {
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp custom scrollbars */
+.retro-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.retro-scroll::-webkit-scrollbar-track {
+  background: var(--retro-bg);
+  border-left: 1px solid var(--retro-border);
+}
+
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: var(--retro-border);
+}
+
+.retro-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--retro-accent);
+}
+
+@keyframes retro-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-retro-blink {
+  animation: retro-blink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-retro-blink {
+    animation: none;
+  }
+}

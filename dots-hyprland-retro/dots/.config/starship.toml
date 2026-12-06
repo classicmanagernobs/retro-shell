@@ -1,0 +1,51 @@
+# ~/.config/starship.toml
+# Retro workstation ASCII prompt for end-4/dots-hyprland
+# Replaces powerline rounded pills with clean hardware-era monochrome/two-tone text
+
+add_newline = false
+
+format = """
+$username$hostname $directory$git_branch$cmd_duration
+$character"""
+
+[character]
+success_symbol = "[>](bold fg:255) "
+error_symbol = "[!](bold fg:249) "
+
+[package]
+disabled = true
+
+[username]
+style_user = "bold fg:255"
+style_root = "bold fg:249"
+format = "[$user]($style)"
+disabled = false
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "[@$hostname](bold fg:253)"
+trim_at = ".local"
+disabled = false
+
+[directory]
+home_symbol = "~"
+read_only = " [RO]"
+style = "fg:253"
+truncation_length = 3
+truncation_symbol = ".../"
+format = '[\[$path\]]($style)'
+
+[git_branch]
+symbol = "git:"
+style = "fg:251"
+truncation_length = 16
+truncation_symbol = ""
+format = " ([$symbol$branch]($style))"
+
+[cmd_duration]
+min_time = 500
+format = ' ([+$duration](fg:245))'
+
+[time]
+disabled = true

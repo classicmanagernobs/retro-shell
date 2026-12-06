@@ -1,0 +1,6 @@
+{
+  "name": "illogical-impulse Retro",
+  "description": "Retro-themed transformation of end-4/dots-hyprland preserving the illogical-impulse Hyprland UX with retro CRT palettes, bitmap/monospace typography, terminals, wallpapers, and exportable dotfiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
