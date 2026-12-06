@@ -32,8 +32,8 @@ RETRO_WALLPAPER_DIR="$WALL_DEST" "$XDG_CONFIG_HOME/hypr/custom/scripts/retro-swi
 
 echo ""
 echo "[DONE] Retro dotfiles installed!"
-echo "Recommended Arch font packages (if not installed):"
-echo "  yay -S ttf-ibm-plex ttf-space-mono ttf-vt323 ttf-silkscreen"
+echo "Recommended Arch packages (if not installed):"
+echo "  yay -S starship ttf-ibm-plex ttf-space-mono ttf-vt323 ttf-silkscreen"
 echo "Switch themes anytime in fish:"
 echo "  retro-theme pastel-vga      # Light mode (blue + pink secondary)"
 echo "  retro-theme sakura-mac      # Light mode (pink + blue secondary)"

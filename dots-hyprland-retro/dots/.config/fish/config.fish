@@ -4,10 +4,10 @@
 if status is-interactive
     set fish_greeting
 
-    function starship_transient_prompt_func
-        starship module character
-    end
-    if test "$TERM" != "linux"
+    if test "$TERM" != "linux"; and command -q starship
+        function starship_transient_prompt_func
+            starship module character
+        end
         starship init fish | source
         enable_transience
     end
